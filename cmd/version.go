@@ -5,20 +5,23 @@ import (
 	"runtime"
 
 	"github.com/spf13/cobra"
-	"github.com/yosev/coda"
+
+	"github.com/yosev/coda-cli/internal/buildinfo"
+	"github.com/yosev/coda-cli/internal/script"
 )
 
 var versionCmd = &cobra.Command{
 	Use:                   "version",
 	DisableFlagsInUseLine: true,
 	Short:                 "coda cli and engine version",
-	Run:                   version,
+	Args:                  cobra.NoArgs,
+	RunE: func(cmd *cobra.Command, _ []string) error {
+		_, err := fmt.Fprintf(cmd.OutOrStdout(), "cli: %s (runtime: %s|%s) | engine: %s\n",
+			buildinfo.Version, runtime.GOOS, runtime.GOARCH, script.EngineVersion())
+		return err
+	},
 }
 
 func init() {
 	rootCmd.AddCommand(versionCmd)
-}
-
-func version(cmd *cobra.Command, args []string) {
-	fmt.Printf("cli: %s (runtime: %s|%s) | engine: v%s\n", VERSION, runtime.GOOS, runtime.GOARCH, coda.VERSION)
 }

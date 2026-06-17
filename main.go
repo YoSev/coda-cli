@@ -1,11 +1,8 @@
+// Package main is the entry point of coda-cli.
 package main
 
-import (
-	"os"
-
-	"github.com/yosev/coda-cli/cmd"
-)
+import "github.com/yosev/coda-cli/cmd"
 
 func main() {
-	cmd.Execute(os.Args)
+	cmd.Execute()
 }
